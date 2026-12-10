@@ -1,0 +1,66 @@
+{
+  "config": {
+    "flow_title": "{name} ({host})",
+    "step": {
+      "user": {
+        "description": "Gib die IP-Adresse oder den Hostnamen deines Liquid-Check ein.",
+        "data": { "host": "Host" },
+        "data_description": { "host": "IP-Adresse oder Hostname des Liquid-Check in deinem Netzwerk." }
+      },
+      "discovery_confirm": {
+        "description": "Möchtest du {name} ({host}) einrichten?"
+      },
+      "reconfigure": {
+        "description": "Ändere die IP-Adresse oder den Hostnamen deines Liquid-Check.",
+        "data": { "host": "Host" },
+        "data_description": { "host": "IP-Adresse oder Hostname des Liquid-Check in deinem Netzwerk." }
+      }
+    },
+    "error": {
+      "cannot_connect": "Verbindung zum Gerät fehlgeschlagen.",
+      "invalid_response": "Das Gerät hat eine unerwartete Antwort geliefert.",
+      "unknown": "Unerwarteter Fehler."
+    },
+    "abort": {
+      "already_configured": "Gerät ist bereits eingerichtet.",
+      "cannot_connect": "Verbindung zum Gerät fehlgeschlagen.",
+      "reconfigure_successful": "Neukonfiguration erfolgreich.",
+      "wrong_device": "Unter dieser Adresse antwortet ein anderer Liquid-Check."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": { "max_content": "Maximaler Tankinhalt" },
+        "data_description": {
+          "max_content": "Nutzbares Tankvolumen in Litern. Aktiviert den Sensor „Füllgrad“. Leer lassen, um den vom Gerät berechneten Prozentwert zu nutzen (setzt eingestellte Tankgeometrie im Gerät voraus)."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "problem": { "name": "Gerätefehler" }
+    },
+    "button": {
+      "start_measurement": { "name": "Messung starten" }
+    },
+    "sensor": {
+      "level": { "name": "Füllstand" },
+      "content": { "name": "Inhalt" },
+      "fill_level": { "name": "Füllgrad" },
+      "last_measurement": { "name": "Letzte Messung" },
+      "pump_total_runs": { "name": "Pumpenläufe", "unit_of_measurement": "Läufe" },
+      "pump_total_runtime": { "name": "Pumpenlaufzeit" },
+      "raw_level": { "name": "Füllstand (roh)" },
+      "raw_content": { "name": "Inhalt (roh)" },
+      "error_code": { "name": "Fehlercode" },
+      "rssi": { "name": "WLAN-Signal" },
+      "last_restart": { "name": "Letzter Neustart" }
+    }
+  },
+  "exceptions": {
+    "update_failed": { "message": "Fehler bei der Kommunikation mit dem Liquid-Check unter {host}: {error}" },
+    "measure_failed": { "message": "Messung konnte nicht gestartet werden: {error}" }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "config": {
+    "flow_title": "{name} ({host})",
+    "step": {
+      "user": {
+        "description": "Enter the IP address or hostname of your Liquid-Check.",
+        "data": { "host": "Host" },
+        "data_description": { "host": "IP address or hostname of the Liquid-Check in your network." }
+      },
+      "discovery_confirm": {
+        "description": "Do you want to set up {name} ({host})?"
+      },
+      "reconfigure": {
+        "description": "Change the IP address or hostname of your Liquid-Check.",
+        "data": { "host": "Host" },
+        "data_description": { "host": "IP address or hostname of the Liquid-Check in your network." }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect to the device.",
+      "invalid_response": "The device returned an unexpected response.",
+      "unknown": "Unexpected error."
+    },
+    "abort": {
+      "already_configured": "Device is already configured.",
+      "cannot_connect": "Failed to connect to the device.",
+      "reconfigure_successful": "Re-configuration was successful.",
+      "wrong_device": "The device at this address is a different Liquid-Check."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": { "max_content": "Maximum tank content" },
+        "data_description": {
+          "max_content": "Usable tank volume in liters. Enables the fill level sensor. Leave empty to use the percentage calculated by the device (requires tank geometry set on the device)."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "problem": { "name": "Device error" }
+    },
+    "button": {
+      "start_measurement": { "name": "Start measurement" }
+    },
+    "sensor": {
+      "level": { "name": "Level" },
+      "content": { "name": "Content" },
+      "fill_level": { "name": "Fill level" },
+      "last_measurement": { "name": "Last measurement" },
+      "pump_total_runs": { "name": "Pump runs", "unit_of_measurement": "runs" },
+      "pump_total_runtime": { "name": "Pump runtime" },
+      "raw_level": { "name": "Raw level" },
+      "raw_content": { "name": "Raw content" },
+      "error_code": { "name": "Error code" },
+      "rssi": { "name": "Wi-Fi signal" },
+      "last_restart": { "name": "Last restart" }
+    }
+  },
+  "exceptions": {
+    "update_failed": { "message": "Error communicating with Liquid-Check at {host}: {error}" },
+    "measure_failed": { "message": "Could not start the measurement: {error}" }
+  }
+}

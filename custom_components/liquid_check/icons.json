@@ -1,0 +1,18 @@
+{
+  "entity": {
+    "button": {
+      "start_measurement": { "default": "mdi:ruler" }
+    },
+    "sensor": {
+      "level": { "default": "mdi:waves-arrow-up" },
+      "content": { "default": "mdi:water" },
+      "fill_level": { "default": "mdi:storage-tank" },
+      "last_measurement": { "default": "mdi:clock-check-outline" },
+      "pump_total_runs": { "default": "mdi:pump" },
+      "pump_total_runtime": { "default": "mdi:timer-outline" },
+      "raw_level": { "default": "mdi:waves-arrow-up" },
+      "raw_content": { "default": "mdi:water-outline" },
+      "error_code": { "default": "mdi:alert-circle-outline" }
+    }
+  }
+}
