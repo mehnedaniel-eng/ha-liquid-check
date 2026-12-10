@@ -1,7 +1,7 @@
 {
   "domain": "liquid_check",
   "name": "Liquid-Check",
-  "codeowners": ["mehnedaniel-eng"],
+  "codeowners": ["@mehnedaniel-eng"],
   "config_flow": true,
   "dhcp": [{ "hostname": "liquid-check*" }],
   "documentation": "https://github.com/mehnedaniel-eng/ha-liquid-check",
