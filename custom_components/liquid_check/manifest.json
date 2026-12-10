@@ -1,13 +1,13 @@
 {
   "domain": "liquid_check",
   "name": "Liquid-Check",
-  "codeowners": ["@YOUR_GITHUB_USER"],
+  "codeowners": ["mehnedaniel-eng"],
   "config_flow": true,
   "dhcp": [{ "hostname": "liquid-check*" }],
-  "documentation": "https://github.com/YOUR_GITHUB_USER/ha-liquid-check",
+  "documentation": "https://github.com/mehnedaniel-eng/ha-liquid-check",
   "integration_type": "device",
   "iot_class": "local_polling",
-  "issue_tracker": "https://github.com/YOUR_GITHUB_USER/ha-liquid-check/issues",
+  "issue_tracker": "https://github.com/mehnedaniel-eng/ha-liquid-check/issues",
   "loggers": ["custom_components.liquid_check"],
   "requirements": [],
   "version": "1.0.0"
