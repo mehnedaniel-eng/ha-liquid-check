@@ -101,7 +101,7 @@ pytest
 
 ## Publishing checklist (HACS default store)
 
-1. Replace `YOUR_GITHUB_USER` in `manifest.json` and `README.md`.
+1. Make sure `manifest.json` and `README.md` point to your GitHub user.
 2. GitHub repo settings: description, topics (e.g. `home-assistant`, `hacs`, `hacs-integration`, `liquid-check`), issues enabled.
 3. Push; the *Validate* workflow (hassfest, HACS action, tests) must be green.
 4. Publish a release `v1.0.0` (the *Release* workflow attaches `liquid_check.zip`).
