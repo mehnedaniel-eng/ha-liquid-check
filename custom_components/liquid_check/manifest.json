@@ -1,14 +1,25 @@
 {
   "domain": "liquid_check",
   "name": "Liquid-Check",
-  "codeowners": ["@mehnedaniel-eng"],
+  "categories": [
+    "water.meters_leak_detection"
+  ],
+  "codeowners": [
+    "@mehnedaniel-eng"
+  ],
   "config_flow": true,
-  "dhcp": [{ "hostname": "liquid-check*" }],
+  "dhcp": [
+    {
+      "hostname": "liquid-check*"
+    }
+  ],
   "documentation": "https://github.com/mehnedaniel-eng/ha-liquid-check",
   "integration_type": "device",
   "iot_class": "local_polling",
   "issue_tracker": "https://github.com/mehnedaniel-eng/ha-liquid-check/issues",
-  "loggers": ["custom_components.liquid_check"],
+  "loggers": [
+    "custom_components.liquid_check"
+  ],
   "requirements": [],
   "version": "1.0.0"
 }
