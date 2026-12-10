@@ -1,7 +1,7 @@
 # Liquid-Check for Home Assistant
 
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz)
-[![Validate](https://github.com/YOUR_GITHUB_USER/ha-liquid-check/actions/workflows/validate.yml/badge.svg)](https://github.com/YOUR_GITHUB_USER/ha-liquid-check/actions/workflows/validate.yml)
+[![Validate](https://github.com/mehnedaniel-eng/ha-liquid-check/actions/workflows/validate.yml/badge.svg)](https://github.com/mehnedaniel-eng/ha-liquid-check/actions/workflows/validate.yml)
 
 Local integration for the **Liquid-Check** level sensor by SI-Elektronik GmbH
 (cisterns, rain water and oil tanks). Polls the device's local HTTP API – no cloud.
@@ -31,7 +31,7 @@ should work as long as `/infos.json` keeps the same structure.
 ## Installation
 
 ### HACS
-1. HACS → ⋮ → *Custom repositories* → add `https://github.com/YOUR_GITHUB_USER/ha-liquid-check`, category *Integration*.
+1. HACS → ⋮ → *Custom repositories* → add `https://github.com/mehnedaniel-eng/ha-liquid-check`, category *Integration*.
 2. Install **Liquid-Check**, restart Home Assistant.
 3. *Settings → Devices & services → Add integration → Liquid-Check*.
 
