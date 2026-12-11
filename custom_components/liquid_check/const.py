@@ -21,3 +21,6 @@ MEASURE_REFRESH_DELAY: Final = 20
 # Timestamps derived from relative counters (age, uptime) jitter by a few
 # seconds between polls. Changes smaller than this are ignored.
 TIMESTAMP_TOLERANCE: Final = timedelta(seconds=60)
+
+CARD_URL_BASE: Final = "/liquid_check_static"
+CARD_FILENAME: Final = "liquid-check-card.js"

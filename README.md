@@ -23,6 +23,28 @@ Also included: UI setup, DHCP discovery (hostname `liquid-check*`), automatic IP
 update on rediscovery, reconfigure flow, diagnostics download, German and English
 translations.
 
+## Dashboard card
+
+The integration ships its own card – no manual resource entry needed. After
+installing/updating, reload the browser once, then *Add card → Liquid-Check*.
+
+```yaml
+type: custom:liquid-check-card
+device: <device id>          # picked in the visual editor
+shape: cistern               # cistern | cylinder | rectangle
+low_threshold: 20            # % – red at or below
+warning_threshold: 40        # % – orange at or below
+animation: true              # wave animation (off with "reduce motion")
+show_last_measurement: true
+# optional overrides: fill_level_entity, content_entity, level_entity,
+# last_measurement_entity, button_entity
+```
+
+Shows the tank filled by the *Fill level* sensor, content in liters, level in
+centimeters, the time since the last measurement and a *Start measurement*
+button that shows progress until new values arrive. The fill level requires
+*Maximum tank content* in the integration options.
+
 ## Supported devices
 
 Tested with Liquid-Check hardware `C5`, firmware `1.91`. Other firmware versions
