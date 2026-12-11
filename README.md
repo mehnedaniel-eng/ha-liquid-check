@@ -14,7 +14,7 @@ Local integration for the **Liquid-Check** level sensor by SI-Elektronik GmbH
 | Content (L) | sensor | enabled |
 | Fill level (%) | sensor | only if *Maximum tank content* is set in the options, or tank geometry is set on the device |
 | Last measurement | timestamp | enabled |
-| Pump runs / Pump runtime | sensor (total increasing) | enabled |
+| Pump runs / Pump runtime (internal measuring pump) | diagnostic sensor (total increasing) | enabled |
 | Start measurement | button | enabled |
 | Device error | binary sensor (diagnostic) | enabled |
 | Raw level, raw content, error code, Wi-Fi signal, last restart | diagnostic sensors | disabled |
@@ -80,7 +80,7 @@ actions:
 ## Known limitations
 
 - The local API is not officially documented; field meanings were derived from device responses.
-- The pump statistics are only meaningful with the optional pump/SM1 board.
+- Pump runs/runtime refer to the device's internal measuring pump (one run per active measurement); the counters are not documented by the manufacturer.
 - No authentication support (the device's local API has none).
 
 ## Troubleshooting

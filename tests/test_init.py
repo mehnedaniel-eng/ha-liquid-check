@@ -6,8 +6,9 @@ from datetime import timedelta
 
 from freezegun.api import FrozenDateTimeFactory
 from homeassistant.config_entries import ConfigEntryState
-from homeassistant.const import STATE_UNAVAILABLE
+from homeassistant.const import STATE_UNAVAILABLE, EntityCategory
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers import entity_registry as er
 from pytest_homeassistant_custom_component.common import async_fire_time_changed
 
 from custom_components.liquid_check.api import LiquidCheckConnectionError
@@ -83,3 +84,13 @@ async def test_diagnostics(hass, mock_client, mock_entry) -> None:
     assert diag["entry"]["data"]["host"] == "**REDACTED**"
     assert diag["device"]["payload"]["device"]["security"]["code"] == "**REDACTED**"
     assert diag["device"]["payload"]["measure"]["level"] == 1.43
+
+
+async def test_pump_sensors_are_diagnostic(hass, mock_client, mock_entry) -> None:
+    await _setup(hass, mock_entry)
+    reg = er.async_get(hass)
+    for eid in ("sensor.liquid_check_pump_runs", "sensor.liquid_check_pump_runtime"):
+        entry = reg.async_get(eid)
+        assert entry is not None
+        assert entry.entity_category is EntityCategory.DIAGNOSTIC
+        assert entry.disabled_by is None
