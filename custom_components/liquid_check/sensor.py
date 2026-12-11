@@ -70,6 +70,7 @@ SENSORS: tuple[LiquidCheckSensorDescription, ...] = (
         key="pump_total_runs",
         translation_key="pump_total_runs",
         state_class=SensorStateClass.TOTAL_INCREASING,
+        entity_category=EntityCategory.DIAGNOSTIC,
         value_fn=lambda s: s.data.pump_total_runs,
     ),
     LiquidCheckSensorDescription(
@@ -80,6 +81,7 @@ SENSORS: tuple[LiquidCheckSensorDescription, ...] = (
         native_unit_of_measurement=UnitOfTime.SECONDS,
         suggested_unit_of_measurement=UnitOfTime.HOURS,
         suggested_display_precision=1,
+        entity_category=EntityCategory.DIAGNOSTIC,
         value_fn=lambda s: s.data.pump_total_runtime,
     ),
     LiquidCheckSensorDescription(
