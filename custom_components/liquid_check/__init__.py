@@ -2,14 +2,41 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
 from homeassistant.const import CONF_HOST, Platform
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
+from homeassistant.helpers.typing import ConfigType
+from homeassistant.loader import async_get_integration
 
 from .api import LiquidCheckClient
+from .const import CARD_FILENAME, CARD_URL_BASE, DOMAIN
 from .coordinator import LiquidCheckConfigEntry, LiquidCheckCoordinator
 
 PLATFORMS: list[Platform] = [Platform.BINARY_SENSOR, Platform.BUTTON, Platform.SENSOR]
+
+CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
+
+
+async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
+    """Register the bundled Lovelace card."""
+    if hass.http is None or "frontend" not in hass.config.components:
+        return True
+
+    # Local imports: http/frontend are after_dependencies and may be absent.
+    from homeassistant.components.frontend import add_extra_js_url  # noqa: PLC0415
+    from homeassistant.components.http import StaticPathConfig  # noqa: PLC0415
+
+    integration = await async_get_integration(hass, DOMAIN)
+    path = Path(__file__).parent / "frontend" / CARD_FILENAME
+    url = f"{CARD_URL_BASE}/{CARD_FILENAME}"
+    await hass.http.async_register_static_paths(
+        [StaticPathConfig(url, str(path), cache_headers=False)]
+    )
+    add_extra_js_url(hass, f"{url}?v={integration.version}")
+    return True
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: LiquidCheckConfigEntry) -> bool:
