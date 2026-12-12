@@ -5,6 +5,9 @@
 
 Local integration for the **Liquid-Check** level sensor by SI-Elektronik GmbH
 (cisterns, rain water and oil tanks). Polls the device's local HTTP API – no cloud.
+Includes its own dashboard card with a tank graphic and a measurement button.
+
+![Liquid-Check card – cistern, cylinder and rectangular tank](https://raw.githubusercontent.com/mehnedaniel-eng/ha-liquid-check/main/docs/images/card-light.png)
 
 ## Features
 
@@ -24,6 +27,12 @@ update on rediscovery, reconfigure flow, diagnostics download, German and Englis
 translations.
 
 ## Dashboard card
+
+| Dark theme | Measurement running |
+|---|---|
+| ![Dark theme](https://raw.githubusercontent.com/mehnedaniel-eng/ha-liquid-check/main/docs/images/card-dark.png) | ![Measurement running](https://raw.githubusercontent.com/mehnedaniel-eng/ha-liquid-check/main/docs/images/card-measuring.png) |
+
+*Screenshots show example data.*
 
 The integration ships its own card – no manual resource entry needed. After
 installing/updating, reload the browser once, then *Add card → Liquid-Check*.
